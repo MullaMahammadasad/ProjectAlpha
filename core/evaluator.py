@@ -8,7 +8,7 @@ import traceback
 from dataclasses import replace
 from multiprocessing.connection import Connection
 from multiprocessing.reduction import ForkingPickler
-from typing import Literal
+from typing import Literal, Protocol
 
 from core.problem_spec import (
     CandidateArtifact,
@@ -334,10 +334,20 @@ class LocalSpawnBackend:
             _stop_process(proc)
 
 
+class EvaluationBackend(Protocol):
+    def run_candidate(
+        self,
+        problem: ProblemSpec,
+        artifact: CandidateArtifact,
+        split: Literal["train", "dev", "holdout"] | None = None,
+        timeout_s: float | None = None,
+    ) -> EvaluationResult: ...
+
+
 class Evaluator:
     """Problem-independent evaluator dispatching candidates to a backend."""
 
-    def __init__(self, backend: LocalSpawnBackend | None = None) -> None:
+    def __init__(self, backend: EvaluationBackend | None = None) -> None:
         self.backend = backend if backend is not None else LocalSpawnBackend()
 
     def evaluate(
