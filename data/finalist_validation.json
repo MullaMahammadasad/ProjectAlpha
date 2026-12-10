@@ -1,0 +1,558 @@
+{
+    "experiment": "Project Alpha Finalist Validation",
+    "random_seed": 20270101,
+    "dataset_size": 2000,
+    "replicates": 5,
+    "evaluation_repeats": 7,
+    "patterns": [
+        "random",
+        "sorted",
+        "reverse",
+        "nearly_sorted",
+        "duplicates"
+    ],
+    "elapsed_seconds": 143.7081681999989,
+    "total_evaluations": 200,
+    "results": {
+        "67cecb594184": {
+            "type": "candidate",
+            "config": {
+                "pivot_strategy": "middle",
+                "partition_strategy": "two_way",
+                "insertion_threshold": 8,
+                "recursion_strategy": "smaller_side_first"
+            },
+            "pattern_medians_ms": {
+                "random": 1.7734999999999999,
+                "sorted": 1.1351,
+                "reverse": 1.4211,
+                "nearly_sorted": 1.3867,
+                "duplicates": 4.2833000000000006
+            },
+            "overall_median_ms": 1.4345,
+            "raw_measurements_ms": {
+                "random": [
+                    1.7718,
+                    1.8387,
+                    1.7734999999999999,
+                    1.7633,
+                    1.887
+                ],
+                "sorted": [
+                    1.2007,
+                    1.1351,
+                    1.1838,
+                    1.1044,
+                    1.1128
+                ],
+                "reverse": [
+                    1.415,
+                    1.4345,
+                    1.4301,
+                    1.4211,
+                    1.3777
+                ],
+                "nearly_sorted": [
+                    1.3867,
+                    1.3691,
+                    1.3564,
+                    1.5141,
+                    1.501
+                ],
+                "duplicates": [
+                    4.581499999999999,
+                    4.2618,
+                    4.2268,
+                    4.4421,
+                    4.2833000000000006
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.059092190583591775,
+                "sorted": 0.007047837194960796,
+                "reverse": 0.02385476039687566,
+                "nearly_sorted": 0.013124684502776374,
+                "duplicates": 0.015665491560245604
+            }
+        },
+        "d604158cc634": {
+            "type": "candidate",
+            "config": {
+                "pivot_strategy": "middle",
+                "partition_strategy": "two_way",
+                "insertion_threshold": 8,
+                "recursion_strategy": "explicit_stack"
+            },
+            "pattern_medians_ms": {
+                "random": 1.7563,
+                "sorted": 1.1369,
+                "reverse": 1.3583,
+                "nearly_sorted": 1.3814000000000002,
+                "duplicates": 4.3417
+            },
+            "overall_median_ms": 1.5044,
+            "raw_measurements_ms": {
+                "random": [
+                    1.6904000000000001,
+                    1.8914,
+                    1.7563,
+                    1.7305000000000001,
+                    1.8266
+                ],
+                "sorted": [
+                    1.1139999999999999,
+                    1.1282,
+                    1.1369,
+                    1.1702,
+                    1.142
+                ],
+                "reverse": [
+                    1.3474,
+                    1.5755000000000001,
+                    1.3583,
+                    1.3535000000000001,
+                    1.3937000000000002
+                ],
+                "nearly_sorted": [
+                    1.3634000000000002,
+                    1.3519,
+                    1.3814000000000002,
+                    1.5044,
+                    1.5172
+                ],
+                "duplicates": [
+                    4.3417,
+                    4.3362,
+                    4.3017,
+                    4.6581,
+                    4.5377
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.059670899049137395,
+                "sorted": 0.007036678687659424,
+                "reverse": 0.024957667672826325,
+                "nearly_sorted": 0.013175039814680755,
+                "duplicates": 0.015454775779072713
+            }
+        },
+        "c6eab37a2002": {
+            "type": "candidate",
+            "config": {
+                "pivot_strategy": "middle",
+                "partition_strategy": "two_way",
+                "insertion_threshold": 16,
+                "recursion_strategy": "explicit_stack"
+            },
+            "pattern_medians_ms": {
+                "random": 1.7104,
+                "sorted": 0.9552,
+                "reverse": 1.4888,
+                "nearly_sorted": 1.3359999999999999,
+                "duplicates": 4.1717
+            },
+            "overall_median_ms": 1.4888,
+            "raw_measurements_ms": {
+                "random": [
+                    1.63,
+                    1.7692999999999999,
+                    1.6264999999999998,
+                    1.7104,
+                    1.8717
+                ],
+                "sorted": [
+                    0.9552,
+                    0.9544,
+                    0.9356,
+                    0.9811,
+                    0.9928999999999999
+                ],
+                "reverse": [
+                    1.4733,
+                    1.5524,
+                    1.4888,
+                    1.478,
+                    1.5465
+                ],
+                "nearly_sorted": [
+                    1.239,
+                    1.2607,
+                    1.3359999999999999,
+                    1.392,
+                    1.3377000000000001
+                ],
+                "duplicates": [
+                    4.144100000000001,
+                    4.2092,
+                    4.1717,
+                    4.275,
+                    4.1216
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.06127221702525726,
+                "sorted": 0.008375209380234505,
+                "reverse": 0.022770016120365395,
+                "nearly_sorted": 0.013622754491017963,
+                "duplicates": 0.016084569839633724
+            }
+        },
+        "6389b94264c8": {
+            "type": "candidate",
+            "config": {
+                "pivot_strategy": "middle",
+                "partition_strategy": "three_way",
+                "insertion_threshold": 32,
+                "recursion_strategy": "explicit_stack"
+            },
+            "pattern_medians_ms": {
+                "random": 2.5817,
+                "sorted": 1.603,
+                "reverse": 1.5414,
+                "nearly_sorted": 1.6895,
+                "duplicates": 0.7189
+            },
+            "overall_median_ms": 1.603,
+            "raw_measurements_ms": {
+                "random": [
+                    2.4369,
+                    2.2823,
+                    2.5817,
+                    2.6753,
+                    2.6843000000000004
+                ],
+                "sorted": [
+                    1.5931000000000002,
+                    1.6306,
+                    1.638,
+                    1.603,
+                    1.5914
+                ],
+                "reverse": [
+                    1.5047000000000001,
+                    1.5464,
+                    1.5312,
+                    1.5414,
+                    1.6277
+                ],
+                "nearly_sorted": [
+                    1.6012000000000002,
+                    1.6895,
+                    1.6247,
+                    1.7062,
+                    1.6925
+                ],
+                "duplicates": [
+                    0.7031000000000001,
+                    0.6996,
+                    0.7548,
+                    0.8737,
+                    0.7189
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.04059340744470698,
+                "sorted": 0.004990642545227698,
+                "reverse": 0.02199299338263916,
+                "nearly_sorted": 0.010772417875110978,
+                "duplicates": 0.09333704270413132
+            }
+        },
+        "b3a161c6b4c3": {
+            "type": "candidate",
+            "config": {
+                "pivot_strategy": "middle",
+                "partition_strategy": "two_way",
+                "insertion_threshold": 16,
+                "recursion_strategy": "smaller_side_first"
+            },
+            "pattern_medians_ms": {
+                "random": 1.7325000000000002,
+                "sorted": 0.9543,
+                "reverse": 1.5121,
+                "nearly_sorted": 1.3023,
+                "duplicates": 4.2126
+            },
+            "overall_median_ms": 1.5121,
+            "raw_measurements_ms": {
+                "random": [
+                    1.7325000000000002,
+                    1.805,
+                    1.6280999999999999,
+                    1.7191999999999998,
+                    1.8991
+                ],
+                "sorted": [
+                    0.9307,
+                    0.9543,
+                    0.9816,
+                    0.9466,
+                    0.9936999999999999
+                ],
+                "reverse": [
+                    1.5121,
+                    1.5006,
+                    1.4822,
+                    1.5319,
+                    1.5574000000000001
+                ],
+                "nearly_sorted": [
+                    1.2055,
+                    1.2144,
+                    1.3023,
+                    1.3132000000000001,
+                    1.3376
+                ],
+                "duplicates": [
+                    4.2157,
+                    4.1915,
+                    4.2126,
+                    4.2397,
+                    4.1884
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.06049062049062049,
+                "sorted": 0.008383108037304831,
+                "reverse": 0.022419152172475365,
+                "nearly_sorted": 0.013975274514320814,
+                "duplicates": 0.01592840526040925
+            }
+        },
+        "Python sorted": {
+            "type": "baseline",
+            "config": null,
+            "pattern_medians_ms": {
+                "random": 0.1048,
+                "sorted": 0.008,
+                "reverse": 0.0339,
+                "nearly_sorted": 0.018199999999999997,
+                "duplicates": 0.0671
+            },
+            "overall_median_ms": 0.0339,
+            "raw_measurements_ms": {
+                "random": [
+                    0.10289999999999999,
+                    0.10490000000000001,
+                    0.10189999999999999,
+                    0.10900000000000001,
+                    0.1048
+                ],
+                "sorted": [
+                    0.008,
+                    0.0079,
+                    0.008,
+                    0.008,
+                    0.0079
+                ],
+                "reverse": [
+                    0.0339,
+                    0.031,
+                    0.0353,
+                    0.0333,
+                    0.0374
+                ],
+                "nearly_sorted": [
+                    0.018199999999999997,
+                    0.017900000000000003,
+                    0.0177,
+                    0.0198,
+                    0.0193
+                ],
+                "duplicates": [
+                    0.0662,
+                    0.06830000000000001,
+                    0.0653,
+                    0.0671,
+                    0.0688
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 1.0,
+                "sorted": 1.0,
+                "reverse": 1.0,
+                "nearly_sorted": 1.0,
+                "duplicates": 1.0
+            }
+        },
+        "Merge": {
+            "type": "baseline",
+            "config": null,
+            "pattern_medians_ms": {
+                "random": 2.949,
+                "sorted": 2.0409,
+                "reverse": 2.0278,
+                "nearly_sorted": 2.3752,
+                "duplicates": 2.8442
+            },
+            "overall_median_ms": 2.3752,
+            "raw_measurements_ms": {
+                "random": [
+                    2.906,
+                    2.9294,
+                    2.9606,
+                    2.949,
+                    2.9953
+                ],
+                "sorted": [
+                    2.0409,
+                    2.0523,
+                    2.0097,
+                    2.0321,
+                    2.0551
+                ],
+                "reverse": [
+                    2.0278,
+                    2.0671,
+                    2.0501,
+                    2.0262000000000002,
+                    1.9954
+                ],
+                "nearly_sorted": [
+                    2.3752,
+                    2.3218,
+                    2.3723,
+                    2.4313,
+                    2.4941
+                ],
+                "duplicates": [
+                    2.8931,
+                    2.7652,
+                    2.8578,
+                    2.8442,
+                    2.7387
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.03553747032892506,
+                "sorted": 0.003919839286589249,
+                "reverse": 0.01671762501232863,
+                "nearly_sorted": 0.007662512630515324,
+                "duplicates": 0.02359187117642923
+            }
+        },
+        "Optimized Quick": {
+            "type": "baseline",
+            "config": null,
+            "pattern_medians_ms": {
+                "random": 2.4964000000000004,
+                "sorted": 5.6829,
+                "reverse": 4.4267,
+                "nearly_sorted": 3.4421999999999997,
+                "duplicates": 0.7891
+            },
+            "overall_median_ms": 3.4421999999999997,
+            "raw_measurements_ms": {
+                "random": [
+                    2.5427,
+                    2.5278,
+                    2.4964000000000004,
+                    2.4771,
+                    2.4283
+                ],
+                "sorted": [
+                    5.6829,
+                    5.7147,
+                    5.6643,
+                    5.7634,
+                    5.3565000000000005
+                ],
+                "reverse": [
+                    4.5541,
+                    4.3831,
+                    4.0787,
+                    4.4382,
+                    4.4267
+                ],
+                "nearly_sorted": [
+                    3.5945,
+                    4.1159,
+                    3.4421999999999997,
+                    3.0049,
+                    3.2246
+                ],
+                "duplicates": [
+                    0.7745,
+                    0.7614,
+                    0.896,
+                    0.9806999999999999,
+                    0.7891
+                ]
+            },
+            "speedup_vs_python_sorted": {
+                "random": 0.04198045185066495,
+                "sorted": 0.0014077319678333245,
+                "reverse": 0.007658074863894097,
+                "nearly_sorted": 0.005287316251234675,
+                "duplicates": 0.08503358256241288
+            }
+        }
+    },
+    "pattern_wins": {
+        "67cecb594184": 0,
+        "d604158cc634": 0,
+        "c6eab37a2002": 0,
+        "6389b94264c8": 0,
+        "b3a161c6b4c3": 0,
+        "Python sorted": 5,
+        "Merge": 0,
+        "Optimized Quick": 0
+    },
+    "pattern_winners": {
+        "random": "Python sorted",
+        "sorted": "Python sorted",
+        "reverse": "Python sorted",
+        "nearly_sorted": "Python sorted",
+        "duplicates": "Python sorted"
+    },
+    "ranking": [
+        {
+            "rank": 1,
+            "name": "Python sorted",
+            "overall_median_ms": 0.0339,
+            "pattern_wins": 5
+        },
+        {
+            "rank": 2,
+            "name": "67cecb594184",
+            "overall_median_ms": 1.4345,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 3,
+            "name": "c6eab37a2002",
+            "overall_median_ms": 1.4888,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 4,
+            "name": "d604158cc634",
+            "overall_median_ms": 1.5044,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 5,
+            "name": "b3a161c6b4c3",
+            "overall_median_ms": 1.5121,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 6,
+            "name": "6389b94264c8",
+            "overall_median_ms": 1.603,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 7,
+            "name": "Merge",
+            "overall_median_ms": 2.3752,
+            "pattern_wins": 0
+        },
+        {
+            "rank": 8,
+            "name": "Optimized Quick",
+            "overall_median_ms": 3.4421999999999997,
+            "pattern_wins": 0
+        }
+    ]
+}

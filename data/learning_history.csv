@@ -1,0 +1,11 @@
+dataset,size,ml_prediction,actual_best,correct
+random,500,Quick,Quick,True
+sorted,500,Bubble,Bubble,True
+reverse,500,Merge,Optimized Quick,False
+duplicate_heavy,500,Optimized Quick,Optimized Quick,True
+nearly_sorted,500,Optimized Quick,Merge,False
+random,500,0.46292585170340683,0.5370741482965932,0.994,497,Quick,Quick,True
+sorted,500,1.0,0.0,1.0,500,Bubble,Bubble,True
+reverse,500,0.0,1.0,1.0,500,Merge,Merge,True
+duplicate_heavy,500,0.5571142284569138,0.5350701402805611,0.022,11,Optimized Quick,Optimized Quick,True
+nearly_sorted,500,0.905811623246493,0.09418837675350701,1.0,500,Insertion,Optimized Quick,False

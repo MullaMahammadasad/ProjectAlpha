@@ -1,0 +1,23 @@
+[
+    {
+        "attempt": 1,
+        "model": "gemini-3.5-flash-lite",
+        "code": "def solve():\n    return 10 * 5",
+        "passed": true,
+        "message": "Result: 50; Expected: 50"
+    },
+    {
+        "attempt": 2,
+        "model": "gemini-3.5-flash-lite",
+        "code": "def solve():\n    return 10 * 5",
+        "passed": true,
+        "message": "Result: 50; Expected: 50"
+    },
+    {
+        "attempt": 3,
+        "model": "gemini-3.5-flash-lite",
+        "code": "def solve():\n    return 10 * 5",
+        "passed": true,
+        "message": "Result: 50; Expected: 50"
+    }
+]

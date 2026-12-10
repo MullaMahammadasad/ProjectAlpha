@@ -1,0 +1,2209 @@
+{
+    "experiment": "Phase 0 Mixed Selector Test",
+    "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_version": "2.5.5",
+    "dataset_types": [
+        "random",
+        "sorted",
+        "reverse",
+        "nearly_sorted",
+        "duplicate_heavy"
+    ],
+    "dataset_sizes": [
+        250,
+        500,
+        750,
+        1000,
+        1250
+    ],
+    "random_seeds": [
+        1103,
+        1201,
+        1301,
+        1409,
+        1511
+    ],
+    "repeats": 15,
+    "summary": {
+        "ML Selector": {
+            "mean_median_time_ms": 1.7034808,
+            "median_regret_percent": 10689.393939393938,
+            "average_regret_percent": 17198.51832649648,
+            "regret_ci95_lower": 14876.015673163478,
+            "regret_ci95_upper": 19676.35209695624,
+            "maximum_regret_percent": 60850.0,
+            "within_5_percent": 0,
+            "within_10_percent": 0,
+            "wins": 0,
+            "regrets": [
+                8366.363636363638,
+                5260.805860805861,
+                3952.0383693045565,
+                4206.355140186915,
+                4384.487951807229,
+                9204.716981132076,
+                5173.8007380073805,
+                4797.804878048781,
+                4569.548872180451,
+                3866.823899371069,
+                8727.272727272726,
+                4803.521126760563,
+                4796.585365853659,
+                4557.992565055762,
+                4056.093750000001,
+                7625.438596491229,
+                4736.39705882353,
+                4051.5815085158147,
+                3763.175675675675,
+                3682.903981264637,
+                7748.275862068966,
+                5551.236749116608,
+                4037.3549883990727,
+                3740.95744680851,
+                3751.6883116883123,
+                37875.0,
+                21426.666666666664,
+                27678.048780487807,
+                19868.115942028984,
+                24091.0447761194,
+                37925.0,
+                30671.875,
+                28956.410256410254,
+                25221.999999999996,
+                24433.333333333336,
+                30815.999999999996,
+                29675.0,
+                24797.727272727265,
+                26020.0,
+                23667.2131147541,
+                41835.29411764706,
+                34470.37037037037,
+                29256.410256410254,
+                26653.999999999996,
+                23962.686567164183,
+                39205.26315789474,
+                26124.324324324323,
+                27281.395348837206,
+                21776.11940298507,
+                21517.391304347828,
+                60850.0,
+                44540.625,
+                32027.118644067792,
+                24254.54545454545,
+                37990.54054054054,
+                47280.0,
+                35076.19047619048,
+                32955.357142857145,
+                28970.12987012987,
+                32844.57831325301,
+                51577.777777777774,
+                32564.444444444445,
+                31315.517241379308,
+                31026.315789473683,
+                36909.45945945947,
+                52477.77777777778,
+                37034.210526315794,
+                34390.56603773585,
+                28575.641025641024,
+                24288.135593220333,
+                48014.28571428572,
+                26364.285714285717,
+                35252.72727272727,
+                29726.66666666666,
+                27241.999999999996,
+                12631.884057971016,
+                10419.23076923077,
+                9709.803921568628,
+                8520.350877192981,
+                8927.027027027027,
+                13340.625,
+                10689.393939393938,
+                8375.0,
+                8713.688212927758,
+                7971.229050279329,
+                12970.14925373134,
+                11337.226277372263,
+                11155.339805825244,
+                7940.989399293285,
+                9037.971014492756,
+                13914.999999999998,
+                11346.923076923078,
+                10077.386934673365,
+                8912.222222222223,
+                7291.494845360825,
+                12460.0,
+                11930.252100840338,
+                10713.903743315508,
+                8822.519083969464,
+                8924.137931034482,
+                7885.714285714286,
+                8785.714285714284,
+                4573.47670250896,
+                4263.716814159293,
+                16167.628865979384,
+                8725.842696629214,
+                5093.396226415093,
+                4388.421052631578,
+                4276.453488372093,
+                4192.805755395684,
+                9285.542168674698,
+                4980.582524271845,
+                11276.143790849674,
+                4116.761363636363,
+                4202.147971360381,
+                7737.999999999998,
+                5248.958333333333,
+                4577.256317689531,
+                4214.035087719298,
+                3479.237288135593,
+                9132.558139534884,
+                5688.625592417061,
+                4664.459930313589,
+                4187.005649717514,
+                4367.749419953597
+            ]
+        },
+        "Python sorted": {
+            "mean_median_time_ms": 0.02204,
+            "median_regret_percent": 0.0,
+            "average_regret_percent": 4.829368709987378,
+            "regret_ci95_lower": 3.1295994176698767,
+            "regret_ci95_upper": 6.612542185994311,
+            "maximum_regret_percent": 37.94749403341289,
+            "within_5_percent": 96,
+            "within_10_percent": 99,
+            "wins": 95,
+            "regrets": [
+                0.0,
+                0.0,
+                6.2350119904076795,
+                17.38317757009345,
+                26.355421686746993,
+                0.0,
+                0.0,
+                11.219512195121943,
+                18.984962406015025,
+                27.51572327044026,
+                0.0,
+                0.0,
+                13.17073170731708,
+                23.23420074349442,
+                29.374999999999996,
+                0.0,
+                0.0,
+                10.705596107055957,
+                12.500000000000005,
+                0.0,
+                0.0,
+                0.0,
+                5.800464037122969,
+                13.297872340425517,
+                5.584415584415579,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                23.29749103942653,
+                31.268436578171094,
+                25.773195876288657,
+                0.0,
+                0.0,
+                11.578947368421048,
+                35.46511627906976,
+                36.690647482014406,
+                0.0,
+                0.0,
+                16.01307189542485,
+                25.568181818181802,
+                37.94749403341289,
+                0.0,
+                0.0,
+                11.91335740072203,
+                25.730994152046797,
+                20.974576271186432,
+                0.0,
+                1.4218009478672848,
+                20.55749128919861,
+                26.553672316384176,
+                31.55452436194897
+            ]
+        },
+        "Optimized Quick": {
+            "mean_median_time_ms": 0.9089136,
+            "median_regret_percent": 3911.7318435754187,
+            "average_regret_percent": 11094.767500500635,
+            "regret_ci95_lower": 8836.514872516607,
+            "regret_ci95_upper": 13432.904369695776,
+            "maximum_regret_percent": 49004.99999999999,
+            "within_5_percent": 0,
+            "within_10_percent": 0,
+            "wins": 0,
+            "regrets": [
+                1770.0000000000002,
+                1686.080586080586,
+                1716.7865707434053,
+                1990.2803738317757,
+                2048.7951807228915,
+                1878.301886792453,
+                1652.0295202952027,
+                2062.4390243902435,
+                1962.2180451127817,
+                2069.0251572327047,
+                1831.8181818181818,
+                1626.4084507042255,
+                1804.390243902439,
+                2011.3382899628257,
+                2168.59375,
+                1577.1929824561405,
+                1733.4558823529412,
+                1821.654501216545,
+                2061.824324324324,
+                1696.6042154566744,
+                1630.1724137931033,
+                1647.703180212014,
+                1755.9164733178654,
+                1843.4397163120566,
+                1747.012987012987,
+                13675.0,
+                16875.555555555555,
+                34046.34146341464,
+                29984.057971014492,
+                42326.86567164179,
+                13030.000000000002,
+                23931.250000000004,
+                35866.66666666667,
+                41636.00000000001,
+                49004.99999999999,
+                11244.0,
+                23056.250000000004,
+                31172.72727272727,
+                41730.0,
+                46275.40983606557,
+                16558.823529411766,
+                28655.555555555555,
+                35892.30769230769,
+                42162.00000000001,
+                44483.582089552234,
+                14563.157894736842,
+                20586.486486486483,
+                32025.581395348836,
+                31088.059701492533,
+                41598.55072463768,
+                14462.5,
+                20059.375000000004,
+                18777.966101694914,
+                16619.19191919192,
+                30337.83783783784,
+                11015.0,
+                14642.857142857145,
+                19292.857142857145,
+                21262.33766233766,
+                26856.626506024095,
+                12677.77777777778,
+                13662.222222222223,
+                18746.55172413793,
+                21892.105263157897,
+                29639.189189189186,
+                12744.444444444445,
+                16413.157894736843,
+                20518.867924528306,
+                20533.333333333332,
+                19706.77966101695,
+                10514.285714285716,
+                10942.857142857141,
+                19785.454545454544,
+                21845.333333333336,
+                22349.0,
+                2828.985507246377,
+                3830.7692307692305,
+                4231.3725490196075,
+                3944.2105263157882,
+                4604.504504504504,
+                3223.4375,
+                3641.6666666666665,
+                3332.5892857142862,
+                4053.6121673003813,
+                3911.7318435754187,
+                3008.955223880597,
+                3300.0,
+                5797.087378640777,
+                3624.381625441696,
+                4520.0,
+                3144.9999999999995,
+                3660.769230769231,
+                4037.688442211055,
+                4414.444444444444,
+                3648.1958762886593,
+                3115.3846153846157,
+                4221.008403361345,
+                4178.60962566845,
+                4172.519083969465,
+                4802.0114942528735,
+                600.0,
+                575.0,
+                708.2437275985664,
+                697.0501474926255,
+                586.3917525773196,
+                652.808988764045,
+                650.9433962264151,
+                641.0526315789473,
+                667.4418604651163,
+                923.5011990407676,
+                704.8192771084337,
+                604.3689320388349,
+                599.3464052287583,
+                661.3636363636364,
+                851.5513126491646,
+                599.0,
+                625.0,
+                761.3718411552347,
+                716.6666666666667,
+                582.4152542372882,
+                717.4418604651162,
+                703.7914691943128,
+                751.9163763066202,
+                670.9039548022599,
+                783.9907192575406
+            ]
+        },
+        "NumPy end-to-end": {
+            "mean_median_time_ms": 0.039128,
+            "median_regret_percent": 101.50753768844221,
+            "average_regret_percent": 329.0914648797719,
+            "regret_ci95_lower": 266.35311821822285,
+            "regret_ci95_upper": 391.57845665849226,
+            "maximum_regret_percent": 1066.6666666666667,
+            "within_5_percent": 35,
+            "within_10_percent": 37,
+            "wins": 30,
+            "regrets": [
+                73.63636363636364,
+                2.197802197802202,
+                0.0,
+                0.0,
+                0.0,
+                86.79245283018868,
+                3.3210332103320965,
+                0.0,
+                0.0,
+                0.0,
+                50.000000000000014,
+                24.647887323943664,
+                0.0,
+                0.0,
+                0.0,
+                42.982456140350884,
+                20.220588235294123,
+                0.0,
+                0.0,
+                2.1077283372365376,
+                58.620689655172406,
+                24.38162544169612,
+                0.0,
+                0.0,
+                0.0,
+                855.0000000000001,
+                620.0,
+                921.9512195121953,
+                659.4202898550725,
+                950.7462686567164,
+                865.0,
+                809.375,
+                984.6153846153846,
+                882.0,
+                888.3333333333333,
+                604.0,
+                790.6250000000001,
+                772.7272727272726,
+                845.9999999999999,
+                865.5737704918033,
+                841.1764705882351,
+                888.8888888888888,
+                1066.6666666666667,
+                894.0,
+                967.1641791044775,
+                868.421052631579,
+                735.135135135135,
+                988.3720930232556,
+                962.686567164179,
+                823.1884057971015,
+                962.5000000000002,
+                781.2500000000001,
+                632.2033898305084,
+                485.8585858585859,
+                779.7297297297297,
+                750.0000000000001,
+                600.0,
+                644.6428571428571,
+                576.6233766233765,
+                655.421686746988,
+                794.4444444444443,
+                528.8888888888889,
+                567.2413793103448,
+                559.2105263157894,
+                741.8918918918918,
+                794.4444444444443,
+                702.6315789473684,
+                641.5094339622641,
+                550.0,
+                546.6101694915253,
+                809.5238095238096,
+                503.57142857142867,
+                656.3636363636365,
+                557.3333333333334,
+                510.99999999999994,
+                169.56521739130437,
+                138.4615384615385,
+                104.9019607843137,
+                98.2456140350877,
+                86.48648648648648,
+                151.56249999999997,
+                112.87878787878786,
+                80.35714285714286,
+                89.35361216730038,
+                77.09497206703908,
+                146.26865671641792,
+                132.1167883211679,
+                94.17475728155343,
+                74.20494699646642,
+                75.94202898550725,
+                171.66666666666666,
+                141.53846153846155,
+                101.50753768844221,
+                97.77777777777777,
+                67.78350515463916,
+                160.00000000000003,
+                143.69747899159665,
+                112.29946524064172,
+                97.32824427480918,
+                75.86206896551724,
+                39.795918367346935,
+                6.250000000000002,
+                0.0,
+                0.0,
+                0.0,
+                53.93258426966292,
+                1.415094339622644,
+                0.0,
+                0.0,
+                0.0,
+                60.24096385542168,
+                1.941747572815532,
+                0.0,
+                0.0,
+                0.0,
+                33.99999999999999,
+                6.77083333333334,
+                0.0,
+                0.0,
+                0.0,
+                58.13953488372092,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ]
+        }
+    },
+    "individual_results": [
+        {
+            "dataset_type": "random",
+            "size": 250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0009313,
+                "Python sorted": 1.1e-05,
+                "Optimized Quick": 0.0002057,
+                "NumPy end-to-end": 1.91e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 500,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014635,
+                "Python sorted": 2.73e-05,
+                "Optimized Quick": 0.0004876,
+                "NumPy end-to-end": 2.79e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 750,
+            "seed": 1103,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0016897,
+                "Python sorted": 4.43e-05,
+                "Optimized Quick": 0.0007576,
+                "NumPy end-to-end": 4.17e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1000,
+            "seed": 1103,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0023039,
+                "Python sorted": 6.28e-05,
+                "Optimized Quick": 0.0011183,
+                "NumPy end-to-end": 5.35e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0029777,
+                "Python sorted": 8.39e-05,
+                "Optimized Quick": 0.0014268,
+                "NumPy end-to-end": 6.64e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0009863,
+                "Python sorted": 1.06e-05,
+                "Optimized Quick": 0.0002097,
+                "NumPy end-to-end": 1.98e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 500,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014292,
+                "Python sorted": 2.71e-05,
+                "Optimized Quick": 0.0004748,
+                "NumPy end-to-end": 2.8e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 750,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0020081,
+                "Python sorted": 4.56e-05,
+                "Optimized Quick": 0.0008866,
+                "NumPy end-to-end": 4.1e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1000,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0024842,
+                "Python sorted": 6.33e-05,
+                "Optimized Quick": 0.0010971,
+                "NumPy end-to-end": 5.32e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0025229,
+                "Python sorted": 8.11e-05,
+                "Optimized Quick": 0.0013795,
+                "NumPy end-to-end": 6.36e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.000971,
+                "Python sorted": 1.1e-05,
+                "Optimized Quick": 0.0002125,
+                "NumPy end-to-end": 1.65e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 500,
+            "seed": 1301,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0013926,
+                "Python sorted": 2.84e-05,
+                "Optimized Quick": 0.0004903,
+                "NumPy end-to-end": 3.54e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 750,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0020076,
+                "Python sorted": 4.64e-05,
+                "Optimized Quick": 0.0007808,
+                "NumPy end-to-end": 4.1e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1000,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.002506,
+                "Python sorted": 6.63e-05,
+                "Optimized Quick": 0.0011359,
+                "NumPy end-to-end": 5.38e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0026599,
+                "Python sorted": 8.28e-05,
+                "Optimized Quick": 0.0014519,
+                "NumPy end-to-end": 6.4e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0008807,
+                "Python sorted": 1.14e-05,
+                "Optimized Quick": 0.0001912,
+                "NumPy end-to-end": 1.63e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 500,
+            "seed": 1409,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0013155,
+                "Python sorted": 2.72e-05,
+                "Optimized Quick": 0.0004987,
+                "NumPy end-to-end": 3.27e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 750,
+            "seed": 1409,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0017063,
+                "Python sorted": 4.55e-05,
+                "Optimized Quick": 0.0007898,
+                "NumPy end-to-end": 4.11e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1000,
+            "seed": 1409,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.002287,
+                "Python sorted": 6.66e-05,
+                "Optimized Quick": 0.0012798,
+                "NumPy end-to-end": 5.92e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0032306,
+                "Python sorted": 8.54e-05,
+                "Optimized Quick": 0.0015343,
+                "NumPy end-to-end": 8.72e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0009104,
+                "Python sorted": 1.16e-05,
+                "Optimized Quick": 0.0002007,
+                "NumPy end-to-end": 1.84e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 500,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0015993,
+                "Python sorted": 2.83e-05,
+                "Optimized Quick": 0.0004946,
+                "NumPy end-to-end": 3.52e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "random",
+            "size": 750,
+            "seed": 1511,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0017832,
+                "Python sorted": 4.56e-05,
+                "Optimized Quick": 0.0007999,
+                "NumPy end-to-end": 4.31e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1000,
+            "seed": 1511,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0021663,
+                "Python sorted": 6.39e-05,
+                "Optimized Quick": 0.0010961,
+                "NumPy end-to-end": 5.64e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "random",
+            "size": 1250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0029658,
+                "Python sorted": 8.13e-05,
+                "Optimized Quick": 0.0014222,
+                "NumPy end-to-end": 7.7e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0007595,
+                "Python sorted": 2e-06,
+                "Optimized Quick": 0.0002755,
+                "NumPy end-to-end": 1.91e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 500,
+            "seed": 1103,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0009687,
+                "Python sorted": 4.5e-06,
+                "Optimized Quick": 0.0007639,
+                "NumPy end-to-end": 3.24e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 750,
+            "seed": 1103,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0011389,
+                "Python sorted": 4.1e-06,
+                "Optimized Quick": 0.0014,
+                "NumPy end-to-end": 4.19e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1000,
+            "seed": 1103,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0013778,
+                "Python sorted": 6.9e-06,
+                "Optimized Quick": 0.0020758,
+                "NumPy end-to-end": 5.24e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0016208,
+                "Python sorted": 6.7e-06,
+                "Optimized Quick": 0.0028426,
+                "NumPy end-to-end": 7.04e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0007605,
+                "Python sorted": 2e-06,
+                "Optimized Quick": 0.0002626,
+                "NumPy end-to-end": 1.93e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 500,
+            "seed": 1201,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0009847,
+                "Python sorted": 3.2e-06,
+                "Optimized Quick": 0.000769,
+                "NumPy end-to-end": 2.91e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 750,
+            "seed": 1201,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0011332,
+                "Python sorted": 3.9e-06,
+                "Optimized Quick": 0.0014027,
+                "NumPy end-to-end": 4.23e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1000,
+            "seed": 1201,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0012661,
+                "Python sorted": 5e-06,
+                "Optimized Quick": 0.0020868,
+                "NumPy end-to-end": 4.91e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.001472,
+                "Python sorted": 6e-06,
+                "Optimized Quick": 0.0029463,
+                "NumPy end-to-end": 5.93e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0007729,
+                "Python sorted": 2.5e-06,
+                "Optimized Quick": 0.0002836,
+                "NumPy end-to-end": 1.76e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 500,
+            "seed": 1301,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0009528,
+                "Python sorted": 3.2e-06,
+                "Optimized Quick": 0.000741,
+                "NumPy end-to-end": 2.85e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 750,
+            "seed": 1301,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0010955,
+                "Python sorted": 4.4e-06,
+                "Optimized Quick": 0.001376,
+                "NumPy end-to-end": 3.84e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1000,
+            "seed": 1301,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.001306,
+                "Python sorted": 5e-06,
+                "Optimized Quick": 0.0020915,
+                "NumPy end-to-end": 4.73e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0014498,
+                "Python sorted": 6.1e-06,
+                "Optimized Quick": 0.0028289,
+                "NumPy end-to-end": 5.89e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0007129,
+                "Python sorted": 1.7e-06,
+                "Optimized Quick": 0.0002832,
+                "NumPy end-to-end": 1.6e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 500,
+            "seed": 1409,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0009334,
+                "Python sorted": 2.7e-06,
+                "Optimized Quick": 0.0007764,
+                "NumPy end-to-end": 2.67e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 750,
+            "seed": 1409,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0011449,
+                "Python sorted": 3.9e-06,
+                "Optimized Quick": 0.0014037,
+                "NumPy end-to-end": 4.55e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1000,
+            "seed": 1409,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0013377,
+                "Python sorted": 5e-06,
+                "Optimized Quick": 0.0021131,
+                "NumPy end-to-end": 4.97e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0016122,
+                "Python sorted": 6.7e-06,
+                "Optimized Quick": 0.0029871,
+                "NumPy end-to-end": 7.15e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0007468,
+                "Python sorted": 1.9e-06,
+                "Optimized Quick": 0.0002786,
+                "NumPy end-to-end": 1.84e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 500,
+            "seed": 1511,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0009703,
+                "Python sorted": 3.7e-06,
+                "Optimized Quick": 0.0007654,
+                "NumPy end-to-end": 3.09e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 750,
+            "seed": 1511,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0011774,
+                "Python sorted": 4.3e-06,
+                "Optimized Quick": 0.0013814,
+                "NumPy end-to-end": 4.68e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1000,
+            "seed": 1511,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0014657,
+                "Python sorted": 6.7e-06,
+                "Optimized Quick": 0.0020896,
+                "NumPy end-to-end": 7.12e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "sorted",
+            "size": 1250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Bubble",
+            "medians": {
+                "ML Selector": 0.0014916,
+                "Python sorted": 6.9e-06,
+                "Optimized Quick": 0.0028772,
+                "NumPy end-to-end": 6.37e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0009752,
+                "Python sorted": 1.6e-06,
+                "Optimized Quick": 0.000233,
+                "NumPy end-to-end": 1.7e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 500,
+            "seed": 1103,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0014285,
+                "Python sorted": 3.2e-06,
+                "Optimized Quick": 0.0006451,
+                "NumPy end-to-end": 2.82e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 750,
+            "seed": 1103,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0018955,
+                "Python sorted": 5.9e-06,
+                "Optimized Quick": 0.0011138,
+                "NumPy end-to-end": 4.32e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1000,
+            "seed": 1103,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0024111,
+                "Python sorted": 9.9e-06,
+                "Optimized Quick": 0.0016552,
+                "NumPy end-to-end": 5.8e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0028187,
+                "Python sorted": 7.4e-06,
+                "Optimized Quick": 0.0022524,
+                "NumPy end-to-end": 6.51e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0009476,
+                "Python sorted": 2e-06,
+                "Optimized Quick": 0.0002223,
+                "NumPy end-to-end": 1.7e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 500,
+            "seed": 1201,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0014774,
+                "Python sorted": 4.2e-06,
+                "Optimized Quick": 0.0006192,
+                "NumPy end-to-end": 2.94e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 750,
+            "seed": 1201,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0018511,
+                "Python sorted": 5.6e-06,
+                "Optimized Quick": 0.001086,
+                "NumPy end-to-end": 4.17e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1000,
+            "seed": 1201,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0022384,
+                "Python sorted": 7.7e-06,
+                "Optimized Quick": 0.0016449,
+                "NumPy end-to-end": 5.21e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0027344,
+                "Python sorted": 8.3e-06,
+                "Optimized Quick": 0.0022374,
+                "NumPy end-to-end": 6.27e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0009302,
+                "Python sorted": 1.8e-06,
+                "Optimized Quick": 0.00023,
+                "NumPy end-to-end": 1.61e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 500,
+            "seed": 1301,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0014699,
+                "Python sorted": 4.5e-06,
+                "Optimized Quick": 0.0006193,
+                "NumPy end-to-end": 2.83e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 750,
+            "seed": 1301,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0018221,
+                "Python sorted": 5.8e-06,
+                "Optimized Quick": 0.0010931,
+                "NumPy end-to-end": 3.87e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1000,
+            "seed": 1301,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0023656,
+                "Python sorted": 7.6e-06,
+                "Optimized Quick": 0.0016714,
+                "NumPy end-to-end": 5.01e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0027387,
+                "Python sorted": 7.4e-06,
+                "Optimized Quick": 0.0022007,
+                "NumPy end-to-end": 6.23e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0009464,
+                "Python sorted": 1.8e-06,
+                "Optimized Quick": 0.0002312,
+                "NumPy end-to-end": 1.61e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 500,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0014111,
+                "Python sorted": 3.8e-06,
+                "Optimized Quick": 0.0006275,
+                "NumPy end-to-end": 3.05e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 750,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.001828,
+                "Python sorted": 5.3e-06,
+                "Optimized Quick": 0.0010928,
+                "NumPy end-to-end": 3.93e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1000,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0022367,
+                "Python sorted": 7.8e-06,
+                "Optimized Quick": 0.0016094,
+                "NumPy end-to-end": 5.07e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0028778,
+                "Python sorted": 1.18e-05,
+                "Optimized Quick": 0.0023372,
+                "NumPy end-to-end": 7.63e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0010104,
+                "Python sorted": 2.1e-06,
+                "Optimized Quick": 0.0002229,
+                "NumPy end-to-end": 1.91e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 500,
+            "seed": 1511,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.001482,
+                "Python sorted": 5.6e-06,
+                "Optimized Quick": 0.0006184,
+                "NumPy end-to-end": 3.38e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 750,
+            "seed": 1511,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0019444,
+                "Python sorted": 5.5e-06,
+                "Optimized Quick": 0.0010937,
+                "NumPy end-to-end": 4.16e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1000,
+            "seed": 1511,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.002237,
+                "Python sorted": 7.5e-06,
+                "Optimized Quick": 0.0016459,
+                "NumPy end-to-end": 4.93e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "reverse",
+            "size": 1250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0027342,
+                "Python sorted": 1e-05,
+                "Optimized Quick": 0.0022449,
+                "NumPy end-to-end": 6.11e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0008785,
+                "Python sorted": 6.9e-06,
+                "Optimized Quick": 0.0002021,
+                "NumPy end-to-end": 1.86e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 500,
+            "seed": 1103,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0013675,
+                "Python sorted": 1.3e-05,
+                "Optimized Quick": 0.000511,
+                "NumPy end-to-end": 3.1e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 750,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0020012,
+                "Python sorted": 2.04e-05,
+                "Optimized Quick": 0.0008836,
+                "NumPy end-to-end": 4.18e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1000,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0024568,
+                "Python sorted": 2.85e-05,
+                "Optimized Quick": 0.0011526,
+                "NumPy end-to-end": 5.65e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.003006,
+                "Python sorted": 3.33e-05,
+                "Optimized Quick": 0.0015666,
+                "NumPy end-to-end": 6.21e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0008602,
+                "Python sorted": 6.4e-06,
+                "Optimized Quick": 0.0002127,
+                "NumPy end-to-end": 1.61e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 500,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014242,
+                "Python sorted": 1.32e-05,
+                "Optimized Quick": 0.0004939,
+                "NumPy end-to-end": 2.81e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 750,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0018984,
+                "Python sorted": 2.24e-05,
+                "Optimized Quick": 0.0007689,
+                "NumPy end-to-end": 4.04e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1000,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.002318,
+                "Python sorted": 2.63e-05,
+                "Optimized Quick": 0.0010924,
+                "NumPy end-to-end": 4.98e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0028895,
+                "Python sorted": 3.58e-05,
+                "Optimized Quick": 0.0014362,
+                "NumPy end-to-end": 6.34e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0008757,
+                "Python sorted": 6.7e-06,
+                "Optimized Quick": 0.0002083,
+                "NumPy end-to-end": 1.65e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 500,
+            "seed": 1301,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0015669,
+                "Python sorted": 1.37e-05,
+                "Optimized Quick": 0.0004658,
+                "NumPy end-to-end": 3.18e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 750,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0023186,
+                "Python sorted": 2.06e-05,
+                "Optimized Quick": 0.0012148,
+                "NumPy end-to-end": 4e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1000,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0022756,
+                "Python sorted": 2.83e-05,
+                "Optimized Quick": 0.001054,
+                "NumPy end-to-end": 4.93e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0031526,
+                "Python sorted": 3.45e-05,
+                "Optimized Quick": 0.0015939,
+                "NumPy end-to-end": 6.07e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0008409,
+                "Python sorted": 6e-06,
+                "Optimized Quick": 0.0001947,
+                "NumPy end-to-end": 1.63e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 500,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0014881,
+                "Python sorted": 1.3e-05,
+                "Optimized Quick": 0.0004889,
+                "NumPy end-to-end": 3.14e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 750,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0020253,
+                "Python sorted": 1.99e-05,
+                "Optimized Quick": 0.0008234,
+                "NumPy end-to-end": 4.01e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1000,
+            "seed": 1409,
+            "ml_selected_algorithm": "Merge",
+            "medians": {
+                "ML Selector": 0.0024333,
+                "Python sorted": 2.7e-05,
+                "Optimized Quick": 0.0012189,
+                "NumPy end-to-end": 5.34e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0028679,
+                "Python sorted": 3.88e-05,
+                "Optimized Quick": 0.0014543,
+                "NumPy end-to-end": 6.51e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Insertion",
+            "medians": {
+                "ML Selector": 0.0008164,
+                "Python sorted": 6.5e-06,
+                "Optimized Quick": 0.000209,
+                "NumPy end-to-end": 1.69e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 500,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014316,
+                "Python sorted": 1.19e-05,
+                "Optimized Quick": 0.0005142,
+                "NumPy end-to-end": 2.9e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 750,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0020222,
+                "Python sorted": 1.87e-05,
+                "Optimized Quick": 0.0008001,
+                "NumPy end-to-end": 3.97e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1000,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0023377,
+                "Python sorted": 2.62e-05,
+                "Optimized Quick": 0.0011194,
+                "NumPy end-to-end": 5.17e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "nearly_sorted",
+            "size": 1250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0031404,
+                "Python sorted": 3.48e-05,
+                "Optimized Quick": 0.0017059,
+                "NumPy end-to-end": 6.12e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0007826,
+                "Python sorted": 9.8e-06,
+                "Optimized Quick": 6.86e-05,
+                "NumPy end-to-end": 1.37e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 500,
+            "seed": 1103,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0019904,
+                "Python sorted": 2.24e-05,
+                "Optimized Quick": 0.0001512,
+                "NumPy end-to-end": 2.38e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 750,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0013039,
+                "Python sorted": 3.44e-05,
+                "Optimized Quick": 0.0002255,
+                "NumPy end-to-end": 2.79e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1000,
+            "seed": 1103,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014793,
+                "Python sorted": 4.45e-05,
+                "Optimized Quick": 0.0002702,
+                "NumPy end-to-end": 3.39e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1250,
+            "seed": 1103,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0078898,
+                "Python sorted": 6.1e-05,
+                "Optimized Quick": 0.0003329,
+                "NumPy end-to-end": 4.85e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0007855,
+                "Python sorted": 8.9e-06,
+                "Optimized Quick": 6.7e-05,
+                "NumPy end-to-end": 1.37e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 500,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.001101,
+                "Python sorted": 2.12e-05,
+                "Optimized Quick": 0.0001592,
+                "NumPy end-to-end": 2.15e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 750,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0012792,
+                "Python sorted": 3.18e-05,
+                "Optimized Quick": 0.0002112,
+                "NumPy end-to-end": 2.85e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1000,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0015055,
+                "Python sorted": 4.66e-05,
+                "Optimized Quick": 0.000264,
+                "NumPy end-to-end": 3.44e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1250,
+            "seed": 1201,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0017901,
+                "Python sorted": 5.7e-05,
+                "Optimized Quick": 0.0004268,
+                "NumPy end-to-end": 4.17e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.000779,
+                "Python sorted": 8.3e-06,
+                "Optimized Quick": 6.68e-05,
+                "NumPy end-to-end": 1.33e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 500,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0010466,
+                "Python sorted": 2.06e-05,
+                "Optimized Quick": 0.0001451,
+                "NumPy end-to-end": 2.1e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 750,
+            "seed": 1301,
+            "ml_selected_algorithm": "Quick",
+            "medians": {
+                "ML Selector": 0.0034811,
+                "Python sorted": 3.55e-05,
+                "Optimized Quick": 0.000214,
+                "NumPy end-to-end": 3.06e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1000,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014843,
+                "Python sorted": 4.42e-05,
+                "Optimized Quick": 0.000268,
+                "NumPy end-to-end": 3.52e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1250,
+            "seed": 1301,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0018026,
+                "Python sorted": 5.78e-05,
+                "Optimized Quick": 0.0003987,
+                "NumPy end-to-end": 4.19e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0007838,
+                "Python sorted": 1e-05,
+                "Optimized Quick": 6.99e-05,
+                "NumPy end-to-end": 1.34e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 500,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.001027,
+                "Python sorted": 1.92e-05,
+                "Optimized Quick": 0.0001392,
+                "NumPy end-to-end": 2.05e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 750,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0012956,
+                "Python sorted": 3.1e-05,
+                "Optimized Quick": 0.0002386,
+                "NumPy end-to-end": 2.77e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1000,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0014754,
+                "Python sorted": 4.3e-05,
+                "Optimized Quick": 0.0002793,
+                "NumPy end-to-end": 3.42e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1250,
+            "seed": 1409,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0016894,
+                "Python sorted": 5.71e-05,
+                "Optimized Quick": 0.0003221,
+                "NumPy end-to-end": 4.72e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.000794,
+                "Python sorted": 8.6e-06,
+                "Optimized Quick": 7.03e-05,
+                "NumPy end-to-end": 1.36e-05
+            },
+            "best_strategy": "Python sorted"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 500,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0012214,
+                "Python sorted": 2.14e-05,
+                "Optimized Quick": 0.0001696,
+                "NumPy end-to-end": 2.11e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 750,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0013674,
+                "Python sorted": 3.46e-05,
+                "Optimized Quick": 0.0002445,
+                "NumPy end-to-end": 2.87e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1000,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0015176,
+                "Python sorted": 4.48e-05,
+                "Optimized Quick": 0.0002729,
+                "NumPy end-to-end": 3.54e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        },
+        {
+            "dataset_type": "duplicate_heavy",
+            "size": 1250,
+            "seed": 1511,
+            "ml_selected_algorithm": "Optimized Quick",
+            "medians": {
+                "ML Selector": 0.0019256,
+                "Python sorted": 5.67e-05,
+                "Optimized Quick": 0.000381,
+                "NumPy end-to-end": 4.31e-05
+            },
+            "best_strategy": "NumPy end-to-end"
+        }
+    ]
+}
