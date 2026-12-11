@@ -1,7 +1,9 @@
-﻿"""ProblemSpec regression fixture wrapping the legacy QuickSort space."""
+"""ProblemSpec and SandboxProblem fixture wrapping the legacy QuickSort space."""
 
 from __future__ import annotations
 
+import ast
+import json
 import random
 import statistics
 import time
@@ -16,6 +18,7 @@ from core.problem_spec import (
     EvaluationResult,
     ProblemSpec,
 )
+from sandbox.contracts import CandidateSample
 from src.algorithm_candidate import AlgorithmConfig
 from src.algorithm_evaluator import _get_algorithms
 from src.algorithm_factory import AlgorithmFactory
@@ -72,6 +75,141 @@ def _build_split_cases(
     ]
 
 
+def _export_quicksort_source(config: AlgorithmConfig, seed: int) -> str:
+    return f'''import random
+
+_PIVOT_STRATEGY = {json.dumps(config.pivot_strategy)}
+_PARTITION_STRATEGY = {json.dumps(config.partition_strategy)}
+_INSERTION_THRESHOLD = {int(config.insertion_threshold)}
+_RECURSION_STRATEGY = {json.dumps(config.recursion_strategy)}
+_SEED = {int(seed)}
+
+
+def _insertion_sort_range(arr, low, high):
+    for i in range(low + 1, high + 1):
+        key = arr[i]
+        j = i - 1
+        while j >= low and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+        arr[j + 1] = key
+
+
+def _choose_pivot(arr, low, high, rng):
+    if _PIVOT_STRATEGY == "first":
+        return low
+    if _PIVOT_STRATEGY == "last":
+        return high
+    if _PIVOT_STRATEGY == "middle":
+        return (low + high) // 2
+    if _PIVOT_STRATEGY == "median_of_three":
+        middle = (low + high) // 2
+        candidates = [(arr[low], low), (arr[middle], middle), (arr[high], high)]
+        candidates.sort(key=lambda item: item[0])
+        return candidates[1][1]
+    if _PIVOT_STRATEGY == "random":
+        return rng.randint(low, high)
+    raise ValueError(f"Unsupported pivot strategy: {{_PIVOT_STRATEGY}}")
+
+
+def _partition_two_way(arr, low, high, rng):
+    pivot_index = _choose_pivot(arr, low, high, rng)
+    arr[pivot_index], arr[high] = arr[high], arr[pivot_index]
+    pivot = arr[high]
+    boundary = low
+    for current in range(low, high):
+        if arr[current] < pivot:
+            arr[boundary], arr[current] = arr[current], arr[boundary]
+            boundary += 1
+    arr[boundary], arr[high] = arr[high], arr[boundary]
+    return boundary, boundary
+
+
+def _partition_three_way(arr, low, high, rng):
+    pivot_index = _choose_pivot(arr, low, high, rng)
+    pivot = arr[pivot_index]
+    lt, current, gt = low, low, high
+    while current <= gt:
+        if arr[current] < pivot:
+            arr[lt], arr[current] = arr[current], arr[lt]
+            lt += 1
+            current += 1
+        elif arr[current] > pivot:
+            arr[current], arr[gt] = arr[gt], arr[current]
+            gt -= 1
+        else:
+            current += 1
+    return lt, gt
+
+
+def _partition(arr, low, high, rng):
+    if _PARTITION_STRATEGY == "two_way":
+        return _partition_two_way(arr, low, high, rng)
+    if _PARTITION_STRATEGY == "three_way":
+        return _partition_three_way(arr, low, high, rng)
+    raise ValueError("Unsupported partition strategy.")
+
+
+def _sort_smaller_side_first(arr, rng):
+    def sort_range(low, high):
+        while low < high:
+            current_size = high - low + 1
+            if _INSERTION_THRESHOLD > 0 and current_size <= _INSERTION_THRESHOLD:
+                _insertion_sort_range(arr, low, high)
+                return
+            lt, gt = _partition(arr, low, high, rng)
+            left = (low, lt - 1)
+            right = (gt + 1, high)
+            if (left[1] - left[0] + 1) < (right[1] - right[0] + 1):
+                if (left[1] - left[0] + 1) > 1:
+                    sort_range(*left)
+                low, high = right
+            else:
+                if (right[1] - right[0] + 1) > 1:
+                    sort_range(*right)
+                low, high = left
+
+    sort_range(0, len(arr) - 1)
+
+
+def _sort_explicit_stack(arr, rng):
+    if len(arr) <= 1:
+        return
+    stack = [(0, len(arr) - 1)]
+    while stack:
+        low, high = stack.pop()
+        if low >= high:
+            continue
+        current_size = high - low + 1
+        if _INSERTION_THRESHOLD > 0 and current_size <= _INSERTION_THRESHOLD:
+            _insertion_sort_range(arr, low, high)
+            continue
+        lt, gt = _partition(arr, low, high, rng)
+        left = (low, lt - 1)
+        right = (gt + 1, high)
+        if left[0] < left[1]:
+            stack.append(left)
+        if right[0] < right[1]:
+            stack.append(right)
+
+
+def candidate_main(data):
+    if not isinstance(data, list):
+        raise TypeError("Candidate input must be a list.")
+    arr = data.copy()
+    if len(arr) <= 1:
+        return arr
+    rng = random.Random(_SEED)
+    if _RECURSION_STRATEGY == "smaller_side_first":
+        _sort_smaller_side_first(arr, rng)
+    elif _RECURSION_STRATEGY == "explicit_stack":
+        _sort_explicit_stack(arr, rng)
+    else:
+        raise ValueError("Unsupported recursion strategy.")
+    return arr
+'''
+
+
 class SortingFixtureProblem(ProblemSpec):
     """Regression fixture wrapping AlgorithmFactory and Python sorted baseline."""
 
@@ -95,87 +233,71 @@ class SortingFixtureProblem(ProblemSpec):
             return list(self._cases)
         return [case for case in self._cases if case.split == split]
 
-    def build_candidate(self, artifact: CandidateArtifact) -> Any:
+    def export_candidate(self, artifact: CandidateArtifact) -> str:
         if artifact.source_code is not None:
-            # Controlled fixture execution only; Phase 3 adds Docker OS isolation.
-            compiled = compile(
-                artifact.source_code, f"<{artifact.candidate_id}>", "exec"
-            )
-            namespace: dict[str, Any] = {}
-            exec(compiled, namespace, namespace)
-            candidate_fn = namespace.get("sort_candidate")
-            if not callable(candidate_fn):
-                raise ValueError(
-                    "Source candidate must define a callable 'sort_candidate(data)'."
+            candidate_source = artifact.source_code
+            tree = ast.parse(candidate_source)
+            functions = {
+                node.name
+                for node in tree.body
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+            }
+            if "candidate_main" in functions:
+                return candidate_source
+            if "sort_candidate" in functions:
+                return (
+                    candidate_source.rstrip()
+                    + "\n\ndef candidate_main(input_data):\n"
+                    + "    return sort_candidate(input_data)\n"
                 )
-            return candidate_fn
-
+            raise ValueError(
+                "Source must define candidate_main(data) or sort_candidate(data)."
+            )
         if "baseline" in artifact.config:
             baseline_name = artifact.config["baseline"]
-            algorithms = _get_algorithms()
-            if baseline_name not in algorithms:
-                raise ValueError(f"Unknown baseline algorithm: {baseline_name}")
-            return algorithms[baseline_name]
-
+            if baseline_name == "Python sorted":
+                return (
+                    "def candidate_main(input_data):\n"
+                    "    if not isinstance(input_data, list):\n"
+                    "        raise TypeError('Input must be a list.')\n"
+                    "    return sorted(input_data)\n"
+                )
+            raise ValueError(f"Unsupported sandbox baseline: {baseline_name}")
         config = AlgorithmConfig.from_dict(artifact.config)
         seed = int(artifact.metadata.get("seed", 42))
-        return AlgorithmFactory().build(config, seed=seed)
+        return _export_quicksort_source(config, seed)
 
-    def evaluate_case(self, executable: Any, case: DatasetCase) -> CaseEvaluation:
+    def make_candidate_input(self, case: DatasetCase) -> list[int]:
+        return list(case.payload)
+
+    def evaluate_candidate_outputs(
+        self, case: DatasetCase, samples: list[CandidateSample]
+    ) -> CaseEvaluation:
+        if not samples:
+            return CaseEvaluation(
+                case_id=case.case_id, split=case.split, category=case.category,
+                status=EvalStatus.SANDBOX_ERROR, passed=False, detail="No candidate samples returned.",
+            )
         original = list(case.payload)
         expected = sorted(original)
-        timings_ms: list[float] = []
-
-        for _ in range(self.repeats):
-            working = list(original)
-            start = time.perf_counter()
-            try:
-                output = executable(working)
-            except Exception as exc:
+        for sample in samples:
+            if sample.input_after != original:
                 return CaseEvaluation(
-                    case_id=case.case_id,
-                    split=case.split,
-                    category=case.category,
-                    status=EvalStatus.CORRECTNESS_FAIL,
-                    passed=False,
-                    objective=None,
-                    detail=f"Candidate runtime error: {type(exc).__name__}: {exc}",
-                )
-            elapsed_ms = (time.perf_counter() - start) * 1000.0
-
-            if working != original:
-                return CaseEvaluation(
-                    case_id=case.case_id,
-                    split=case.split,
-                    category=case.category,
-                    status=EvalStatus.INVARIANT_VIOLATION,
-                    passed=False,
-                    objective=None,
+                    case_id=case.case_id, split=case.split, category=case.category,
+                    status=EvalStatus.INVARIANT_VIOLATION, passed=False,
                     detail="Candidate mutated input list in place.",
                 )
-
-            if not isinstance(output, list) or output != expected:
+            if not isinstance(sample.output, list) or sample.output != expected:
                 return CaseEvaluation(
-                    case_id=case.case_id,
-                    split=case.split,
-                    category=case.category,
-                    status=EvalStatus.CORRECTNESS_FAIL,
-                    passed=False,
-                    objective=None,
+                    case_id=case.case_id, split=case.split, category=case.category,
+                    status=EvalStatus.CORRECTNESS_FAIL, passed=False,
                     detail="Candidate returned incorrect output.",
                 )
-
-            timings_ms.append(elapsed_ms)
-
+        timings_ms = [float(s.elapsed_ms) for s in samples]
         median_ms = statistics.median(timings_ms)
         return CaseEvaluation(
-            case_id=case.case_id,
-            split=case.split,
-            category=case.category,
-            status=EvalStatus.PASS,
-            passed=True,
-            objective=-median_ms,
-            elapsed_ms=median_ms,
+            case_id=case.case_id, split=case.split, category=case.category,
+            status=EvalStatus.PASS, passed=True, objective=-median_ms, elapsed_ms=median_ms,
             metrics={
                 "median_ms": median_ms,
                 "min_ms": min(timings_ms),
@@ -184,19 +306,69 @@ class SortingFixtureProblem(ProblemSpec):
             },
         )
 
-    def compute_case_objective(
-        self, case_eval: CaseEvaluation, case: DatasetCase
-    ) -> float | None:
+    def build_candidate(self, artifact: CandidateArtifact) -> Any:
+        if artifact.source_code is not None:
+            compiled = compile(artifact.source_code, f"<{artifact.candidate_id}>", "exec")
+            namespace: dict[str, Any] = {}
+            exec(compiled, namespace, namespace)
+            candidate_fn = namespace.get("sort_candidate")
+            if not callable(candidate_fn):
+                raise ValueError("Source candidate must define a callable 'sort_candidate(data)'.")
+            return candidate_fn
+        if "baseline" in artifact.config:
+            baseline_name = artifact.config["baseline"]
+            algorithms = _get_algorithms()
+            if baseline_name not in algorithms:
+                raise ValueError(f"Unknown baseline algorithm: {baseline_name}")
+            return algorithms[baseline_name]
+        config = AlgorithmConfig.from_dict(artifact.config)
+        seed = int(artifact.metadata.get("seed", 42))
+        return AlgorithmFactory().build(config, seed=seed)
+
+    def evaluate_case(self, executable: Any, case: DatasetCase) -> CaseEvaluation:
+        original = list(case.payload)
+        expected = sorted(original)
+        timings_ms: list[float] = []
+        for _ in range(self.repeats):
+            working = list(original)
+            start = time.perf_counter()
+            try:
+                output = executable(working)
+            except Exception as exc:
+                return CaseEvaluation(
+                    case_id=case.case_id, split=case.split, category=case.category,
+                    status=EvalStatus.CORRECTNESS_FAIL, passed=False,
+                    detail=f"Candidate runtime error: {type(exc).__name__}: {exc}",
+                )
+            elapsed_ms = (time.perf_counter() - start) * 1000.0
+            if working != original:
+                return CaseEvaluation(
+                    case_id=case.case_id, split=case.split, category=case.category,
+                    status=EvalStatus.INVARIANT_VIOLATION, passed=False,
+                    detail="Candidate mutated input list in place.",
+                )
+            if not isinstance(output, list) or output != expected:
+                return CaseEvaluation(
+                    case_id=case.case_id, split=case.split, category=case.category,
+                    status=EvalStatus.CORRECTNESS_FAIL, passed=False,
+                    detail="Candidate returned incorrect output.",
+                )
+            timings_ms.append(elapsed_ms)
+        median_ms = statistics.median(timings_ms)
+        return CaseEvaluation(
+            case_id=case.case_id, split=case.split, category=case.category,
+            status=EvalStatus.PASS, passed=True, objective=-median_ms, elapsed_ms=median_ms,
+            metrics={"median_ms": median_ms, "min_ms": min(timings_ms), "max_ms": max(timings_ms), "size": len(original)},
+        )
+
+    def compute_case_objective(self, case_eval: CaseEvaluation, case: DatasetCase) -> float | None:
         del case
         if not case_eval.passed or case_eval.elapsed_ms is None:
             return None
         return -float(case_eval.elapsed_ms)
 
     def aggregate_report(
-        self,
-        artifact: CandidateArtifact,
-        case_results: list[CaseEvaluation],
-        total_elapsed_ms: float,
+        self, artifact: CandidateArtifact, case_results: list[CaseEvaluation], total_elapsed_ms: float
     ) -> EvaluationResult:
         base = super().aggregate_report(artifact, case_results, total_elapsed_ms)
         case_times = [c.elapsed_ms for c in case_results if c.elapsed_ms is not None]

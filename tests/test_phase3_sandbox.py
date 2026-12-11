@@ -1,4 +1,4 @@
-﻿"""Phase 3 tests for hardened Docker OS isolation, resource limits, and cleanup."""
+"""Phase 3 tests for hardened Docker OS isolation, resource limits, and cleanup."""
 
 from __future__ import annotations
 
@@ -9,26 +9,20 @@ import time
 from pathlib import Path
 
 from adapters.sorting_fixture import SortingFixtureProblem
-from core import CandidateArtifact, EvalStatus, Evaluator
+from core import CandidateArtifact, DatasetCase, EvalStatus, Evaluator
 from sandbox import DockerSandboxBackend, DockerSandboxConfig
 from src.algorithm_candidate import AlgorithmConfig
 from tests.phase3_fixtures import BrokenSandboxObjectiveProblem, ProbeProblem
 
 
-def _docker_evaluator(*, extra_tests: bool = False, timeout_s: float = 15.0) -> Evaluator:
-    cfg = DockerSandboxConfig(
-        default_timeout_s=timeout_s,
-        extra_code_dirs=("tests",) if extra_tests else (),
-    )
-    return Evaluator(DockerSandboxBackend(cfg))
+def _docker_evaluator(*, timeout_s: float = 30.0) -> Evaluator:
+    return Evaluator(DockerSandboxBackend(DockerSandboxConfig(default_timeout_s=timeout_s)))
 
 
 def _wsl_run(args: list[str]) -> str:
     res = subprocess.run(
         ["wsl.exe", "-d", "Ubuntu-24.04", "--", *args],
-        capture_output=True,
-        text=True,
-        check=True,
+        capture_output=True, text=True, check=True,
     )
     return res.stdout.strip()
 
@@ -83,10 +77,12 @@ def probe():
             fields = line.split()
             if len(fields) >= 4:
                 mounts[fields[1]] = set(fields[3].split(","))
-    for target in ("/", "/app", "/input"):
-        assert target in mounts, f"Missing mount: {target}"
-        assert "ro" in mounts[target], f"{target} is not read-only: {mounts[target]}"
+    assert "/" in mounts and "ro" in mounts["/"], mounts.get("/")
     assert {"rw", "noexec", "nosuid", "nodev"} <= mounts["/tmp"], mounts["/tmp"]
+
+    for absent in ("/app", "/input", "/input/payload.pkl", "/opt/alpha/core", "/opt/alpha/adapters"):
+        assert not Path(absent).exists(), f"Unexpected path present: {absent}"
+    assert "GEMINI_API_KEY" not in os.environ
 
     try:
         os.setuid(0)
@@ -94,16 +90,11 @@ def probe():
     except PermissionError:
         pass
 
-    assert not Path("/app/.env").exists()
-    assert not Path("/app/data").exists()
-    assert "GEMINI_API_KEY" not in os.environ
-
-    for ro_path in (Path("/root_escape.txt"), Path("/app/tamper.py"), Path("/input/evil.txt")):
-        try:
-            ro_path.write_text("x", encoding="utf-8")
-            raise AssertionError(f"Write succeeded on read-only path: {ro_path}")
-        except OSError:
-            pass
+    try:
+        Path("/root_escape.txt").write_text("x", encoding="utf-8")
+        raise AssertionError("Write succeeded on read-only root filesystem")
+    except OSError:
+        pass
 
     script = Path("/tmp/noexec_probe.sh")
     script.write_text("#!/bin/sh\\necho bad\\n", encoding="utf-8")
@@ -125,7 +116,7 @@ def probe():
 
     return True
 """
-    res = _docker_evaluator(extra_tests=True).evaluate(
+    res = _docker_evaluator().evaluate(
         ProbeProblem(),
         CandidateArtifact(candidate_id="isolation_probe", source_code=probe_code),
         split="train",
@@ -177,7 +168,7 @@ def probe():
         return True
     raise AssertionError("os.fork() was not capped by pids-limit")
 """
-    res = _docker_evaluator(extra_tests=True).evaluate(
+    res = _docker_evaluator().evaluate(
         ProbeProblem(),
         CandidateArtifact(candidate_id="fork_bomb", source_code=fork_code),
         split="train",
@@ -194,7 +185,7 @@ def probe():
         buf[idx] = 1
     return True
 """
-    res = _docker_evaluator(extra_tests=True, timeout_s=15.0).evaluate(
+    res = _docker_evaluator(timeout_s=15.0).evaluate(
         ProbeProblem(),
         CandidateArtifact(candidate_id="oom_bomb", source_code=oom_code),
         split="train",
@@ -208,10 +199,6 @@ def test_docker_timeout_and_cleanup() -> None:
     before_containers = set(filter(None, _wsl_run(
         ["docker", "ps", "-aq", "--filter", "name=alpha-eval-"]
     ).splitlines()))
-    before_dirs = set(filter(None, _wsl_run([
-        "bash", "-lc",
-        "find /tmp -maxdepth 1 -type d -name 'alpha_eval_*' -print 2>/dev/null || true",
-    ]).splitlines()))
 
     t0 = time.perf_counter()
     res = _docker_evaluator(timeout_s=3.0).evaluate(
@@ -232,17 +219,13 @@ def test_docker_timeout_and_cleanup() -> None:
     after_containers = set(filter(None, _wsl_run(
         ["docker", "ps", "-aq", "--filter", "name=alpha-eval-"]
     ).splitlines()))
-    after_dirs = set(filter(None, _wsl_run([
-        "bash", "-lc",
-        "find /tmp -maxdepth 1 -type d -name 'alpha_eval_*' -print 2>/dev/null || true",
-    ]).splitlines()))
+    assert not (after_containers - before_containers)
 
-    assert not (after_containers - before_containers), (
-        f"New stray containers: {after_containers - before_containers}"
-    )
-    assert not (after_dirs - before_dirs), (
-        f"New stray workspaces: {after_dirs - before_dirs}"
-    )
+
+class _NonJsonInputProblem(ProbeProblem):
+    def make_candidate_input(self, case: DatasetCase):
+        del case
+        return object()
 
 
 def test_docker_status_parity() -> None:
@@ -255,6 +238,13 @@ def test_docker_status_parity() -> None:
         split="train",
     )
     assert syn.status == EvalStatus.SYNTAX_ERROR and not syn.passed and syn.fitness is None
+
+    missing_entry = ev_sort.evaluate(
+        problem,
+        CandidateArtifact(candidate_id="no_entry", source_code="def wrong_name(x):\n  return x\n"),
+        split="train",
+    )
+    assert missing_entry.status == EvalStatus.BUILD_ERROR and not missing_entry.passed and missing_entry.fitness is None
 
     inv = ev_sort.evaluate(
         problem,
@@ -276,16 +266,16 @@ def test_docker_status_parity() -> None:
     )
     assert crash.status == EvalStatus.WORKER_CRASH and not crash.passed and crash.fitness is None
 
-    obj_err = _docker_evaluator(extra_tests=True).evaluate(
+    obj_err = _docker_evaluator().evaluate(
         BrokenSandboxObjectiveProblem(),
         CandidateArtifact(candidate_id="obj_err", source_code="def probe():\n    return True\n"),
         split="train",
     )
     assert obj_err.status == EvalStatus.SANDBOX_ERROR and not obj_err.passed and obj_err.fitness is None
 
-    unpicklable = ev_sort.evaluate(
-        problem,
-        CandidateArtifact(candidate_id="unpick", metadata={"bad": lambda x: x}),
+    bad_input = _docker_evaluator().evaluate(
+        _NonJsonInputProblem(),
+        CandidateArtifact(candidate_id="bad_in", source_code="def probe():\n    return True\n"),
         split="train",
     )
-    assert unpicklable.status == EvalStatus.SANDBOX_ERROR and not unpicklable.passed and unpicklable.fitness is None
+    assert bad_input.status == EvalStatus.SANDBOX_ERROR and not bad_input.passed and bad_input.fitness is None

@@ -1,268 +1,179 @@
-﻿"""Trusted container entrypoint isolating candidate execution in a child process."""
+"""Generic untrusted candidate launcher. No core, adapters, src, or ProblemSpec."""
 
 from __future__ import annotations
 
+import base64
+import ctypes
 import json
-import multiprocessing
 import os
-import pickle
+import re
+import signal
+import subprocess
 import sys
+import tempfile
 import time
-import traceback
-from dataclasses import replace
-from multiprocessing.connection import Connection
-from pathlib import Path
-from typing import Any, Literal
-
-if "/app" not in sys.path:
-    sys.path.insert(0, "/app")
-
-from core.problem_spec import (  # noqa: E402
-    CandidateArtifact,
-    CaseEvaluation,
-    EvalStatus,
-    EvaluationResult,
-    ProblemSpec,
-)
 
 _RESULT_PREFIX = "__ALPHA_RESULT__"
+_MAX_REQUEST_BYTES = 2 * 1024 * 1024
+_MAX_SOURCE_BYTES = 512 * 1024
+_MAX_OUTPUT_BYTES = 1024 * 1024
+
+_CHILD_CODE = r"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import sys
+import traceback
 
 
-def _safe_problem_name(problem: ProblemSpec) -> str:
-    try:
-        return str(problem.name)
-    except Exception:
-        return type(problem).__name__
-
-
-def _failure_result(
-    artifact: CandidateArtifact,
-    problem_name: str,
-    status: EvalStatus,
-    detail: str,
-    elapsed_ms: float,
-) -> EvaluationResult:
-    return EvaluationResult(
-        candidate_id=artifact.candidate_id,
-        problem_name=problem_name,
-        status=status,
-        passed=False,
-        fitness=None,
-        error_detail=detail,
-        elapsed_ms=elapsed_ms,
-    )
-
-
-def _silence_child_stdio() -> None:
+def main():
+    raw_in = sys.stdin.read()
+    # Preserve the result channel, then suppress candidate stdout.
+    result_fd = os.dup(1)
+    os.set_inheritable(result_fd, False)
     devnull_fd = os.open(os.devnull, os.O_RDWR)
     try:
         os.dup2(devnull_fd, 1)
-        os.dup2(devnull_fd, 2)
     finally:
         if devnull_fd > 2:
             os.close(devnull_fd)
     sys.stdout = open(os.devnull, "w", encoding="utf-8")
-    sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
-
-def _contained_worker(
-    conn: Connection,
-    problem: ProblemSpec,
-    artifact: CandidateArtifact,
-    split: Literal["train", "dev", "holdout"] | None,
-) -> None:
-    _silence_child_stdio()
-    started = time.perf_counter()
-    problem_name = _safe_problem_name(problem)
+    request = json.loads(raw_in)
+    namespace = {"__name__": "__candidate__"}
 
     try:
-        try:
-            cases = problem.get_cases(split=split)
-        except Exception as exc:
-            result = _failure_result(
-                artifact, problem_name, EvalStatus.SANDBOX_ERROR,
-                f"get_cases failed: {type(exc).__name__}: {exc}",
-                (time.perf_counter() - started) * 1000.0,
-            )
-        else:
-            try:
-                executable = problem.build_candidate(artifact)
-            except SyntaxError as exc:
-                result = _failure_result(
-                    artifact, problem_name, EvalStatus.SYNTAX_ERROR,
-                    f"SyntaxError: {exc}",
-                    (time.perf_counter() - started) * 1000.0,
-                )
-            except Exception as exc:
-                result = _failure_result(
-                    artifact, problem_name, EvalStatus.BUILD_ERROR,
-                    f"Build failed: {type(exc).__name__}: {exc}",
-                    (time.perf_counter() - started) * 1000.0,
-                )
-            else:
-                case_results: list[CaseEvaluation] = []
-                evaluation_error: str | None = None
-
-                for case in cases:
-                    try:
-                        case_eval = problem.evaluate_case(executable, case)
-                        if not isinstance(case_eval, CaseEvaluation):
-                            raise TypeError("evaluate_case must return CaseEvaluation")
-                        if case_eval.passed and case_eval.status == EvalStatus.PASS:
-                            objective = problem.compute_case_objective(case_eval, case)
-                            if objective is not None:
-                                case_eval = replace(case_eval, objective=float(objective))
-                        else:
-                            case_eval = replace(case_eval, objective=None)
-                        case_results.append(case_eval)
-                    except Exception as exc:
-                        evaluation_error = (
-                            f"Evaluation logic error on case {case.case_id}: "
-                            f"{type(exc).__name__}: {exc}\n"
-                            f"{traceback.format_exc(limit=3)}"
-                        )
-                        break
-
-                elapsed_ms = (time.perf_counter() - started) * 1000.0
-                if evaluation_error is not None:
-                    result = EvaluationResult(
-                        candidate_id=artifact.candidate_id,
-                        problem_name=problem_name,
-                        status=EvalStatus.SANDBOX_ERROR,
-                        passed=False,
-                        fitness=None,
-                        case_results=case_results,
-                        error_detail=evaluation_error,
-                        elapsed_ms=elapsed_ms,
-                    )
-                else:
-                    try:
-                        result = problem.aggregate_report(
-                            artifact, case_results, elapsed_ms
-                        )
-                        if not isinstance(result, EvaluationResult):
-                            raise TypeError("aggregate_report must return EvaluationResult")
-                        if not result.passed and result.fitness is not None:
-                            result = replace(result, fitness=None)
-                    except Exception as exc:
-                        result = EvaluationResult(
-                            candidate_id=artifact.candidate_id,
-                            problem_name=problem_name,
-                            status=EvalStatus.SANDBOX_ERROR,
-                            passed=False,
-                            fitness=None,
-                            case_results=case_results,
-                            error_detail=f"aggregate_report failed: {type(exc).__name__}: {exc}",
-                            elapsed_ms=elapsed_ms,
-                        )
-    except Exception as exc:
-        result = _failure_result(
-            artifact, problem_name, EvalStatus.SANDBOX_ERROR,
-            f"Unexpected sandbox worker error: {type(exc).__name__}: {exc}",
-            (time.perf_counter() - started) * 1000.0,
-        )
+        compiled = compile(request["source_code"], "<candidate>", "exec")
+    except SyntaxError:
+        traceback.print_exc(file=sys.stderr)
+        return 20
 
     try:
-        conn.send(result.to_dict())
-    except Exception as exc:
-        fallback = _failure_result(
-            artifact, problem_name, EvalStatus.SANDBOX_ERROR,
-            f"Failed to serialize worker result: {type(exc).__name__}: {exc}",
-            (time.perf_counter() - started) * 1000.0,
+        exec(compiled, namespace, namespace)
+        candidate = namespace.get("candidate_main")
+        if not callable(candidate):
+            print("Candidate must define candidate_main(input_data).", file=sys.stderr)
+            return 21
+
+        working = copy.deepcopy(request["input"])
+        output = candidate(working)
+
+        payload = json.dumps(
+            {"output": output, "input_after": working},
+            allow_nan=False,
+            separators=(",", ":"),
         )
-        try:
-            conn.send(fallback.to_dict())
-        except Exception:
-            pass
-    finally:
-        try:
-            conn.close()
-        except Exception:
-            pass
+        with os.fdopen(result_fd, "w", encoding="utf-8") as out_stream:
+            out_stream.write(payload)
+            out_stream.flush()
+        return 0
+    except BaseException:
+        traceback.print_exc(file=sys.stderr)
+        return 10
 
 
-def _emit_result(fd: int, nonce: str, payload: dict[str, Any]) -> None:
-    line = f"{_RESULT_PREFIX}:{nonce}:{json.dumps(payload, separators=(',', ':'))}\n"
-    data = line.encode("utf-8")
-    view = memoryview(data)
-    written = 0
-    while written < len(data):
-        written += os.write(fd, view[written:])
+raise SystemExit(main())
+"""
+
+
+def _set_nondumpable() -> None:
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(4, 0, 0, 0, 0) != 0:
+        raise OSError(ctypes.get_errno(), "Could not disable process dumpability")
+
+
+def _limit_child_output() -> None:
+    import resource
+    resource.setrlimit(resource.RLIMIT_FSIZE, (_MAX_OUTPUT_BYTES, _MAX_OUTPUT_BYTES))
+
+
+def _emit(nonce: str, payload: dict) -> None:
+    line = (
+        f"{_RESULT_PREFIX}:{nonce}:"
+        + json.dumps(payload, separators=(",", ":"), allow_nan=False)
+        + "\n"
+    )
+    sys.stdout.write(line)
+    sys.stdout.flush()
 
 
 def main() -> None:
-    real_stdout_fd = os.dup(1)
-    os.set_inheritable(real_stdout_fd, False)
+    raw_request = sys.stdin.buffer.readline(_MAX_REQUEST_BYTES + 1)
+    if not raw_request or len(raw_request) > _MAX_REQUEST_BYTES:
+        raise ValueError("Missing or oversized runner request")
 
-    nonce = sys.stdin.readline().strip()
-    try:
-        sys.stdin.close()
-    except Exception:
-        pass
+    request = json.loads(raw_request.decode("utf-8"))
+    nonce = request.get("nonce")
+    source_code = request.get("source_code")
 
-    devnull_fd = os.open(os.devnull, os.O_RDWR)
-    try:
-        os.dup2(devnull_fd, 1)
-    finally:
-        if devnull_fd > 2:
-            os.close(devnull_fd)
-
-    started = time.perf_counter()
-    with Path("/input/payload.pkl").open("rb") as f:
-        problem, artifact, split = pickle.load(f)
-
-    problem_name = _safe_problem_name(problem)
-    ctx = multiprocessing.get_context("spawn")
-    parent_conn, child_conn = ctx.Pipe(duplex=False)
-    proc = ctx.Process(
-        target=_contained_worker,
-        args=(child_conn, problem, artifact, split),
-        daemon=False,
-    )
+    if not isinstance(nonce, str) or not re.fullmatch(r"[0-9a-f]{32}", nonce):
+        raise ValueError("Invalid runner nonce")
+    if not isinstance(source_code, str):
+        raise TypeError("source_code must be a string")
+    if len(source_code.encode("utf-8")) > _MAX_SOURCE_BYTES:
+        raise ValueError("Candidate source exceeds size limit")
 
     try:
-        proc.start()
-    finally:
-        try:
-            child_conn.close()
-        except Exception:
-            pass
+        _set_nondumpable()
+        child_bytes = json.dumps(
+            {"source_code": source_code, "input": request["input"]},
+            allow_nan=False,
+            separators=(",", ":"),
+        ).encode("utf-8")
 
-    result_dict: dict[str, Any] | None = None
-    try:
-        while True:
-            if parent_conn.poll(0.02):
+        started_ns = time.monotonic_ns()
+        with (
+            tempfile.TemporaryFile(dir="/tmp") as stdout_file,
+            tempfile.TemporaryFile(dir="/tmp") as stderr_file,
+        ):
+            proc = subprocess.Popen(
+                [sys.executable, "-I", "-c", _CHILD_CODE],
+                stdin=subprocess.PIPE,
+                stdout=stdout_file,
+                stderr=stderr_file,
+                close_fds=True,
+                start_new_session=True,
+                preexec_fn=_limit_child_output,
+                env={"PATH": "/usr/local/bin:/usr/bin:/bin"},
+            )
+            try:
+                proc.communicate(input=child_bytes)
+            finally:
                 try:
-                    result_dict = parent_conn.recv()
-                except EOFError:
-                    result_dict = None
-                break
-            if not proc.is_alive():
-                if parent_conn.poll(0.05):
-                    try:
-                        result_dict = parent_conn.recv()
-                    except EOFError:
-                        result_dict = None
-                break
-        proc.join(timeout=1.0)
-        if proc.is_alive():
-            proc.kill()
-            proc.join(timeout=1.0)
-    finally:
-        try:
-            parent_conn.close()
-        except Exception:
-            pass
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    pass
 
-    if result_dict is None:
-        result_dict = _failure_result(
-            artifact, problem_name, EvalStatus.WORKER_CRASH,
-            f"Sandboxed child terminated unexpectedly (exitcode={proc.exitcode}).",
-            (time.perf_counter() - started) * 1000.0,
-        ).to_dict()
+            elapsed_ms = (time.monotonic_ns() - started_ns) / 1_000_000.0
+            stdout_file.flush()
+            stderr_file.flush()
+            stdout_file.seek(0)
+            stderr_file.seek(0)
+            candidate_stdout = stdout_file.read(_MAX_OUTPUT_BYTES + 1)
+            candidate_stderr = stderr_file.read(16_384)
 
-    _emit_result(real_stdout_fd, nonce, result_dict)
-    os.close(real_stdout_fd)
+        result = {
+            "protocol_version": 1,
+            "nonce": nonce,
+            "candidate_returncode": int(proc.returncode),
+            "stdout_b64": base64.b64encode(candidate_stdout).decode("ascii"),
+            "stderr_b64": base64.b64encode(candidate_stderr).decode("ascii"),
+            "elapsed_ms": elapsed_ms,
+        }
+    except BaseException as exc:
+        error_text = f"{type(exc).__name__}: {exc}".encode("utf-8", errors="replace")[:4096]
+        result = {
+            "protocol_version": 1,
+            "nonce": nonce,
+            "candidate_returncode": 70,
+            "stdout_b64": "",
+            "stderr_b64": base64.b64encode(error_text).decode("ascii"),
+            "elapsed_ms": 0.0,
+        }
+
+    _emit(nonce, result)
 
 
 if __name__ == "__main__":
