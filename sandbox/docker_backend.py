@@ -23,6 +23,7 @@ from core.problem_spec import (
     EvaluationResult,
     ProblemSpec,
 )
+from sandbox.ast_policy import AstPolicy, check_ast_policy
 from sandbox.contracts import CandidateSample, supports_sandbox_problem
 
 _RESULT_PREFIX = "__ALPHA_RESULT__"
@@ -271,6 +272,15 @@ class DockerSandboxBackend:
             if len(source_code.encode("utf-8")) > self.config.max_source_bytes:
                 raise ValueError("Candidate source exceeds configured size limit.")
             compile(source_code, "<candidate>", "exec")
+            ast_policy = getattr(problem, "ast_policy", None)
+            if isinstance(ast_policy, AstPolicy):
+                violations = check_ast_policy(source_code, ast_policy)
+                if violations:
+                    return _failure_result(
+                        artifact, problem_name, EvalStatus.INVARIANT_VIOLATION,
+                        "AST policy violation: " + "; ".join(violations),
+                        (time.perf_counter() - started) * 1000.0,
+                    )
             cases = problem.get_cases(split=split)
             if not cases:
                 raise ValueError("No cases were selected for evaluation.")
